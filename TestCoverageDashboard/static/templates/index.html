@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Coverage Dashboard</title>
+
+<style>
+
+body{
+
+font-family:Arial;
+
+margin:40px;
+
+}
+
+table{
+
+border-collapse:collapse;
+
+width:60%;
+
+}
+
+th,td{
+
+border:1px solid black;
+
+padding:10px;
+
+text-align:center;
+
+}
+
+img{
+
+margin-top:30px;
+
+width:700px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>Python Test Coverage Dashboard</h1>
+
+<table>
+
+<tr>
+
+<th>File</th>
+
+<th>Coverage %</th>
+
+</tr>
+
+{% for file,cover in data %}
+
+<tr>
+
+<td>{{file}}</td>
+
+<td>{{cover}}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+<img src="{{ url_for('static', filename='coverage_chart.png') }}">
+
+</body>
+
+</html>
